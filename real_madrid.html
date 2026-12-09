@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Фанатский landing page о футбольном клубе Real Madrid CF. История, легенды, состав и стадион.">
+<title>REAL MADRID CF — Hala Madrid</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#07152b;--blue:#173b70;--gold:#c8a75b;--cream:#f6f3eb;--ink:#17243a}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Montserrat,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+header{height:82px;position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:rgba(5,18,39,.92);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff20}
+.brand{display:flex;align-items:center;gap:12px;color:white;font-weight:900;letter-spacing:2px}
+.brand img{width:43px;height:43px;object-fit:contain}
+nav{display:flex;gap:28px;color:#e8eaf0;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+nav a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{min-height:730px;padding:145px 8% 80px;display:flex;align-items:center;position:relative;overflow:hidden;color:white;background:linear-gradient(90deg,rgba(4,16,36,.94) 0%,rgba(4,16,36,.76) 48%,rgba(4,16,36,.18) 100%),url('https://www.besttravelingguide.com/images/uploads/santiago-bernabeu-renovated-facade-detail.webp') center/cover}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:5px;background:linear-gradient(90deg,var(--gold),#fff,var(--gold))}
+.hero-content{max-width:680px;position:relative;z-index:1}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:4px;font-weight:800;text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-size:clamp(48px,7vw,94px);line-height:.98;font-weight:900;letter-spacing:-4px;margin-bottom:25px}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:16px;line-height:1.9;color:#d9e0eb;max-width:570px}
+.actions{display:flex;gap:14px;margin-top:35px;flex-wrap:wrap}
+.btn{padding:15px 24px;border:1px solid var(--gold);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;transition:.25s}
+.btn.primary{background:var(--gold);color:#08172d}
+.btn:hover{transform:translateY(-3px);background:white;border-color:white;color:var(--navy)}
+.hero-crest{position:absolute;right:11%;top:23%;width:min(27vw,300px);opacity:.94;filter:drop-shadow(0 15px 35px #0008)}
+.hero-crest img{width:100%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;box-shadow:0 15px 45px #10213b12;position:relative;z-index:2;margin:-38px auto 0;width:84%;max-width:1200px}
+.stat{padding:28px 15px;text-align:center;border-right:1px solid #e8e5dd}
+.stat:last-child{border:0}.stat strong{display:block;color:var(--blue);font-size:32px;font-weight:900}.stat span{font-size:10px;letter-spacing:1.5px;color:#7a8290;font-weight:700;text-transform:uppercase}
+section{padding:105px 8%}
+.section-head{max-width:720px;margin-bottom:45px}
+.kicker{font-size:11px;color:#a8873e;letter-spacing:3px;font-weight:800;text-transform:uppercase;margin-bottom:13px}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-1.5px;color:var(--navy);font-weight:900}
+.section-head p{margin-top:17px;color:#667085;line-height:1.85;font-size:14px}
+.history{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.history-photo{height:440px;overflow:hidden;position:relative;background:#d9dce2}
+.history-photo img{width:100%;height:100%;object-fit:cover}
+.photo-label{position:absolute;bottom:20px;left:20px;background:var(--gold);padding:13px 18px;font-size:11px;font-weight:900;letter-spacing:1px}
+.history-copy p{color:#657084;line-height:1.9;font-size:14px;margin-top:20px}
+.timeline{border-left:2px solid #d5c18d;margin-top:28px;padding-left:22px;display:grid;gap:18px}
+.timeline strong{color:var(--blue);font-size:14px}.timeline span{display:block;color:#697487;font-size:12px;margin-top:5px}
+.dark{background:var(--navy);color:white}.dark h2{color:white}.dark .section-head p{color:#b5c0d0}
+.players{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.player{background:#102544;min-height:340px;position:relative;overflow:hidden;border:1px solid #ffffff18;transition:.3s}
+.player:hover{transform:translateY(-8px);border-color:var(--gold)}
+.player img{width:100%;height:255px;object-fit:cover;object-position:center;background:linear-gradient(140deg,#24456d,#09172d)}
+ .player:nth-child(1) img{object-position:8% center}
+ .player:nth-child(2) img{object-position:center center}
+ .player:nth-child(3) img{object-position:58% center}
+ .player:nth-child(4) img{object-position:32% center}
+ .player:nth-child(5) img{object-position:92% center}
+ .player:nth-child(n+6) img{object-position:center center}
+.player-info{padding:17px}.player-info small{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:800}.player-info h3{color:white;font-size:18px;margin-top:7px}
+.player-info p{font-size:11px;color:#aebbd0;margin-top:6px}
+.coach{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:center}
+.coach-photo{height:430px;background:#d7dbe2;overflow:hidden}
+.coach-photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+.coach-copy p{color:#657084;line-height:1.9;font-size:14px;margin-top:20px}
+.quote{border-left:3px solid var(--gold);padding:18px 22px;margin-top:25px;background:#fff;font-size:16px;font-weight:700;color:var(--blue);line-height:1.6}
+.stadium{background:linear-gradient(90deg,#07152bea,#07152b80),url('https://www.besttravelingguide.com/images/uploads/santiago-bernabeu-renovated-facade-detail.webp') center/cover;color:white}
+.stadium h2{color:white}.stadium .section-head p{color:#d5deeb}
+.stadium-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:35px;align-items:stretch}
+.stadium-image{min-height:370px;overflow:hidden;border:1px solid #ffffff33}
+.stadium-image img{width:100%;height:100%;object-fit:cover}
+.stadium-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fact{padding:22px;background:#ffffff12;border:1px solid #ffffff25;backdrop-filter:blur(5px)}
+.fact strong{display:block;color:var(--gold);font-size:25px;margin-bottom:8px}.fact span{font-size:11px;color:#e1e6ef;line-height:1.5}
+.trophies{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.trophy{background:#fff;padding:30px 18px;text-align:center;border:1px solid #e8e3d8;transition:.25s}
+.trophy:hover{transform:translateY(-5px);box-shadow:0 15px 30px #15233a12}
+.trophy .cup{font-size:34px}.trophy strong{display:block;font-size:35px;color:var(--blue);margin:12px 0 5px}.trophy span{font-size:10px;color:#727b89;letter-spacing:1px;font-weight:800;text-transform:uppercase}
+.squad-note{font-size:11px;color:#9daec4;margin-top:24px;line-height:1.7}
+.cta{padding:75px 8%;text-align:center;background:linear-gradient(120deg,#102d55,#07152b);color:white}
+.cta h2{color:white}.cta p{color:#bdc8d8;margin:16px auto 25px;max-width:650px;font-size:14px;line-height:1.8}
+footer{padding:30px 8%;background:#040d1c;color:#8996aa;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px}
+footer b{color:var(--gold)}
+@media(max-width:900px){nav{gap:13px;font-size:10px}.players{grid-template-columns:repeat(2,1fr)}.history,.coach,.stadium-grid{grid-template-columns:1fr}.hero-crest{right:5%;width:210px;opacity:.35}.trophies{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){header{height:70px;padding:0 5%}.menu{display:block}nav{display:none;position:absolute;top:70px;left:0;right:0;background:#07152b;padding:25px;flex-direction:column}nav.open{display:flex}.hero{min-height:680px;padding:130px 7% 75px}.hero h1{letter-spacing:-2px}.hero-crest{width:150px;top:16%;right:7%;opacity:.25}.stats{width:90%;grid-template-columns:repeat(2,1fr)}.stat{padding:20px 10px}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid #e8e5dd}section{padding:75px 7%}.players{grid-template-columns:1fr 1fr;gap:10px}.player{min-height:280px}.player img{height:190px}.player-info{padding:12px}.player-info h3{font-size:14px}.stadium-facts{grid-template-columns:1fr 1fr}.history-photo{height:300px}.coach-photo{height:330px}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#top"><img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Эмблема Real Madrid"><span>REAL MADRID</span></a>
+ <button class="menu" aria-label="Открыть меню" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+ <nav>
+  <a href="#history">История</a><a href="#team">Игроки</a><a href="#coach">Тренер</a><a href="#stadium">Стадион</a><a href="#honours">Трофеи</a>
+ </nav>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">Desde 1902 · Hala Madrid</div>
+  <h1>THE ROYAL<br><span>WHITE.</span></h1>
+  <p>Больше, чем футбольный клуб. История великих побед, характер чемпионов и стремление к новым вершинам. Добро пожаловать в мир Real Madrid CF.</p>
+  <div class="actions"><a class="btn primary" href="#team">Знакомство с командой</a><a class="btn" href="#history">История клуба</a></div>
+ </div>
+ <div class="hero-crest"><img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Герб Реал Мадрид"></div>
+</section>
+<div class="stats">
+ <div class="stat"><strong>1902</strong><span>Год основания</span></div>
+ <div class="stat"><strong>15</strong><span>Кубков Европы*</span></div>
+ <div class="stat"><strong>36</strong><span>Титулов Ла Лиги*</span></div>
+ <div class="stat"><strong>∞</strong><span>Страсть к победе</span></div>
+</div>
+
+<section id="history">
+ <div class="history">
+  <div class="history-photo"><img src="https://www.besttravelingguide.com/images/uploads/santiago-bernabeu-renovated-facade-detail.webp" alt="Футбольный стадион и атмосфера матча"><div class="photo-label">UNA HISTORIA LEGENDARIA</div></div>
+  <div class="history-copy">
+   <div class="kicker">Наше наследие</div><h2>История, написанная победами</h2>
+   <p>Real Madrid Club de Fútbol был основан в Мадриде в 1902 году. Белая форма стала символом клуба, а девиз «Hala Madrid» — голосом миллионов болельщиков по всему миру.</p>
+   <p>За более чем вековую историю клуб стал одним из самых узнаваемых и титулованных футбольных брендов. Его история — это великие команды, легендарные матчи и поколения игроков, которые создавали футбольную историю.</p>
+   <div class="timeline">
+    <div><strong>1902 — Рождение клуба</strong><span>Основание Madrid Football Club.</span></div>
+    <div><strong>1950-е — Европейская эпоха</strong><span>Первые пять Кубков европейских чемпионов подряд.</span></div>
+    <div><strong>2000-е — Эпоха Galácticos</strong><span>Звёздный футбол и глобальная популярность.</span></div>
+    <div><strong>2024 — La Decimoquinta</strong><span>Пятнадцатый Кубок европейских чемпионов.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="team" class="dark">
+ <div class="section-head"><div class="kicker">First team · 2026/27</div><h2>Звёзды «Королевского клуба»</h2><p>Команда объединяет опыт, скорость, технику и молодость. Ниже — несколько главных лиц мадридского проекта. Состав и роли могут меняться в течение сезона.</p></div>
+ <div class="players">
+  <article class="player"><img src="https://assets.laliga.com/squad/2025/t186/p220160/2048x2048/p220160_t186_2025_1_002_000.jpg" alt="Килиан Мбаппе — футболист Real Madrid" loading="lazy"><div class="player-info"><small>№ 10 · FORWARD</small><h3>Килиан Мбаппе</h3><p>Нападающий · Франция</p></div></article>
+  <article class="player"><img src="https://pbs.twimg.com/media/Gy4TvMsXsAAR6qI.jpg" alt="Джуд Беллингем — футболист Real Madrid" loading="lazy"><div class="player-info"><small>№ 5 · MIDFIELDER</small><h3>Джуд Беллингем</h3><p>Полузащитник · Англия</p></div></article>
+  <article class="player"><img src="https://assets.laliga.com/squad/2026/t186/p246333/2048x2048/p246333_t186_2026_0_003_000.png" alt="Винисиус Жуниор — футболист Real Madrid" loading="lazy"><div class="player-info"><small>№ 7 · FORWARD</small><h3>Винисиус Жуниор</h3><p>Нападающий · Бразилия</p></div></article>
+  <article class="player"><img src="https://www.thegroupstage.com/players/federico-valverde.png" alt="Федерико Вальверде — футболист Real Madrid" loading="lazy"><div class="player-info"><small>№ 8 · MIDFIELDER</small><h3>Федерико Вальверде</h3><p>Полузащитник · Уругвай</p></div></article>
+  <article class="player"><img src="https://assets.laliga.com/squad/2025/t186/p60772/1024x1024/p60772_t186_2025_1_002_000.jpg" alt="Тибо Куртуа — футболист Real Madrid" loading="lazy"><div class="player-info"><small>№ 1 · GOALKEEPER</small><h3>Тибо Куртуа</h3><p>Вратарь · Бельгия</p></div></article>
+  <article class="player"><img src="https://pbs.twimg.com/media/GtotjomaoAAqarp.jpg" alt="Родриго — футболист Real Madrid" loading="lazy"><div class="player-info"><small>№ 11 · FORWARD</small><h3>Родриго</h3><p>Нападающий · Бразилия</p></div></article>
+  <article class="player"><img src="https://assets.laliga.com/squad/2026/t186/p520250/2048x2048/p520250_t186_2026_0_003_000.png" alt="Арда Гюлер — футболист Real Madrid" loading="lazy"><div class="player-info"><small>№ 15 · MIDFIELDER</small><h3>Арда Гюлер</h3><p>Полузащитник · Турция</p></div></article>
+  <article class="player"><img src="https://assets.laliga.com/squad/2026/t186/p102380/2048x2048/p102380_t186_2026_0_002_000.jpg" alt="Антонио Рюдигер — футболист Real Madrid" loading="lazy"><div class="player-info"><small>№ 22 · DEFENDER</small><h3>Антонио Рюдигер</h3><p>Защитник · Германия</p></div></article>
+ </div>
+ <p class="squad-note">*Номера приведены по опубликованному клубом списку сезона 2026/27. Для карточек использованы фотографии игроков «Реала» из доступных публикаций; там, где отдельный портрет не найден, используется общий снимок команды. Перед публикацией проверьте условия использования изображений.</p>
+</section>
+
+<section id="coach">
+ <div class="coach">
+  <div class="coach-photo"><img src="https://www.hola.com/horizon/square/8939422439a9-gettyimages-2242046314.jpg" alt="Жозе Моуринью"></div>
+  <div class="coach-copy"><div class="kicker">The manager</div><h2>Жозе Моуринью</h2>
+   <p>Главный тренер первой команды в сезоне 2026/27. Португальский специалист известен требовательным подходом, тактической дисциплиной и умением готовить команды к большим матчам.</p>
+   <p>Его возвращение в мадридский клуб стало одной из заметных историй сезона. Главная задача тренерского штаба — объединить индивидуальное мастерство футболистов в сильную и сбалансированную команду.</p>
+   <div class="quote">«В Реале всегда есть только одна цель — побеждать».</div>
+  </div>
+ </div>
+</section>
+
+<section id="stadium" class="stadium">
+ <div class="section-head"><div class="kicker">The home of legends</div><h2>Стадион Santiago Bernabéu</h2><p>Домашняя арена Real Madrid расположена в центре Мадрида. После масштабной реконструкции Бернабеу стал современной многофункциональной ареной с обновлённым фасадом, крышей и инфраструктурой.</p></div>
+ <div class="stadium-grid">
+  <div class="stadium-image"><img src="https://www.besttravelingguide.com/images/uploads/santiago-bernabeu-renovated-facade-detail.webp" alt="Футбольный стадион"></div>
+  <div class="stadium-facts">
+   <div class="fact"><strong>1947</strong><span>Год открытия стадиона</span></div>
+   <div class="fact"><strong>Мадрид</strong><span>Город, Испания</span></div>
+   <div class="fact"><strong>Бернабеу</strong><span>Имя в честь легенды клуба Сантьяго Бернабеу</span></div>
+   <div class="fact"><strong>360°</strong><span>Современная инфраструктура и обновлённая арена</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="honours">
+ <div class="section-head"><div class="kicker">The trophy cabinet</div><h2>Палmarес великого клуба</h2><p>Трофеи — результат десятилетий работы, таланта и невероятной поддержки мадридистов.</p></div>
+ <div class="trophies">
+  <div class="trophy"><div class="cup">🏆</div><strong>15</strong><span>Кубков Европы</span></div>
+  <div class="trophy"><div class="cup">🥇</div><strong>36</strong><span>Чемпионств Испании</span></div>
+  <div class="trophy"><div class="cup">🏆</div><strong>20</strong><span>Кубков Испании</span></div>
+  <div class="trophy"><div class="cup">🌍</div><strong>9</strong><span>Межконтинентальных и клубных мировых титулов*</span></div>
+ </div>
+ <p class="squad-note">*Исторические показатели клуба; способы подсчёта мировых клубных титулов могут различаться в зависимости от турниров и классификации.</p>
+</section>
+
+<section class="cta">
+ <div class="kicker">Madridismo is a way of life</div><h2>¡Hala Madrid!</h2>
+ <p>Белая футболка, легендарный герб и вера до последней минуты. История продолжается — и следующая глава ещё впереди.</p>
+ <a class="btn primary" href="https://www.realmadrid.com/en-US" target="_blank" rel="noopener">Официальный сайт клуба ↗</a>
+</section>
+</main>
+<footer><span>© 2026 · REAL MADRID CF FAN LANDING PAGE</span><span>Учебный проект · <b>HALA MADRID</b></span><span>Неофициальный фан-сайт. Все права на эмблему и фото принадлежат их владельцам.</span></footer>
+<script>
+document.querySelectorAll('nav a').forEach(link=>link.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));
+</script>
+</body>
+</html>
