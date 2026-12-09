@@ -1,0 +1,11 @@
+# Static site: a single self-contained HTML page, no build step required.
+[build]
+  publish = "."
+  command = ""
+
+# The page is named real_madrid.html (there is no index.html),
+# so serve it at the site root.
+[[redirects]]
+  from = "/"
+  to = "/real_madrid.html"
+  status = 200
